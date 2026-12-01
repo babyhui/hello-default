@@ -38,7 +38,8 @@
       <li><a href="#guess">猜猜看</a></li>
       <li><a href="#compare">比一比</a></li>
       <li><a href="#past">時間軸</a></li>
-            <li><a href="#method">方法</a></li>
+      <li><a href="#method">方法</a></li>
+      <li><a href="#watch">片單</a></li>
       <li><a href="#about">關於</a></li>
       <li class="nav-cta"><a href="#now">看 AI 實驗結果</a></li>
     </ul>
@@ -174,7 +175,7 @@
           <h3>怎麼做</h3>
           <ol>
             <li>選出 15 種職業，涵蓋刻板印象中「偏男性」與「偏女性」的工作，也包含法官、藥師這類大家不一定會先想到有刻板印象的職業。</li>
-            <li>同一句提示詞翻成中文、英文、泰文，每種語言各生成一組圖（每組 4 張，全部計入；「工程師」只保存了每組第 1 張）。</li>
+            <li>同一句提示詞翻成中文、英文、泰文，每種語言各生成一組圖（每組 4 張，全部計入；泰文「工程師」只保存了第 1 張）。</li>
             <li>全部使用 Bing Image Creator（MAI-Image-2.6-Flash 模型），在 2026 年 11 月 28 日深夜至 29 日凌晨完成；關閉 Copilot 的「個人化」，每條提示詞都重新生成，避免前一次的結果影響下一次。</li>
             <li>記錄每張圖中人物「看起來呈現的性別」，並保存生成畫面的截圖。被平台拒絕生成的，也照實記錄。</li>
           </ol>
@@ -190,6 +191,17 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ===== 片單 ===== -->
+  <section class="section tint-b" id="watch" aria-labelledby="watch-h">
+    <div class="wrap">
+      <svg class="deco float hide-s" style="right:3%;top:-40px;width:100px" viewBox="0 0 100 90" aria-hidden="true"><use href="#s-heart"/></svg>
+      <svg class="deco spin" style="left:5%;top:-20px;width:34px" viewBox="0 0 20 20" aria-hidden="true"><use href="#s-dia"/></svg>
+      <p class="kicker" data-en="WATCH LIST">推薦片單</p>
+      <h2 id="watch-h">週末追劇，也可以看見性別</h2>
+      <p class="prose">女生當主角、或和性別議題有關，而且串流平台上就看得到的電影和影集。不用先讀理論，從好看的故事開始就好。</p>
+      <div class="watch-grid" id="watch-grid"></div>    </div>
   </section>
 
   <!-- ===== 關於 ===== -->
@@ -222,6 +234,7 @@
 <script src="data/timeline.js"></script>
 <script src="data/compare.js"></script>
 <script src="data/experiment.js"></script>
+<script src="data/watchlist.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

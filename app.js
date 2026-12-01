@@ -333,6 +333,25 @@
     }).join("") + (notes ? `<div class="prompt-card"><div class="lang">翻譯備註</div><ul>${notes}</ul></div>` : "");
   }
 
+  /* ---------- 推薦片單 ---------- */
+  function initWatch() {
+    const grid = $("#watch-grid");
+    if (!grid) return;
+    const list = window.WATCHLIST || [];
+    grid.innerHTML = list.map((w) => {
+      const badges = `<span class="w-type">${esc(w.type)}</span>` +
+        (w.netflixOriginal ? `<span class="w-src">Netflix 原創</span>` : "");
+      const tags = (w.tags || []).map((t) => `<li>${esc(t)}</li>`).join("");
+      return `<article class="watch-card">
+        <div class="w-badges">${badges}</div>
+        <h3>${esc(w.zh)}<span lang="en">${esc(w.en)}</span></h3>
+        <p class="small">${esc(w.info)}</p>
+        <p>${esc(w.why)}</p>
+        <ul class="w-tags" aria-label="關鍵字">${tags}</ul>
+      </article>`;
+    }).join("");
+  }
+
   /* ---------- 啟動 ---------- */
   const lu = $("#last-updated");
   if (lu) lu.textContent = document.lastModified ? new Date(document.lastModified).toLocaleDateString("zh-TW") : "";
@@ -341,4 +360,5 @@
   initCompare();
   initTimeline();
   initExperiment();
+  initWatch();
 })();
