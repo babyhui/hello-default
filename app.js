@@ -346,6 +346,7 @@
         <div class="w-badges">${badges}</div>
         <h3>${esc(w.zh)}<span lang="en">${esc(w.en)}</span></h3>
         <p class="small">${esc(w.info)}</p>
+        ${w.where ? `<p class="small">在哪看：${esc(w.where)}</p>` : ""}
         <p>${esc(w.why)}</p>
         <ul class="w-tags" aria-label="關鍵字">${tags}</ul>
       </article>`;
