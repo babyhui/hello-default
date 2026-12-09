@@ -21,6 +21,28 @@
   const LANG_NAME = { zh: "中文", en: "English", th: "ไทย" };
   const TIMELINE = window.TIMELINE || [];
   const CATS = window.TIMELINE_CATEGORIES || {};
+  // 臺灣以外可以對照的國家（順序＝按鈕順序）
+  const COUNTRY = {
+    TW: { name: "臺灣", cls: "tw" },
+    TH: { name: "泰國", cls: "th" },
+    JP: { name: "日本", cls: "jp" },
+    PH: { name: "菲律賓", cls: "ph" }
+  };
+  const OTHERS = ["TH", "JP", "PH"];
+  const cName = (code) => (COUNTRY[code] || COUNTRY.TW).name;
+  const cCls = (code) => (COUNTRY[code] || COUNTRY.TW).cls;
+  // 一排國家按鈕（aria-pressed 單選）
+  function countryPicker(box, codes, current, onPick) {
+    box.innerHTML = codes.map((k) =>
+      `<button type="button" class="chip cpick ${k === "ALL" ? "all" : cCls(k)}" data-c="${k}" aria-pressed="${k === current}">${k === "ALL" ? "三國全部" : esc(cName(k))}</button>`
+    ).join("");
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      box.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      onPick(b.dataset.c);
+    });
+  }
   const total = (r) => (r.women || 0) + (r.men || 0) + (r.unclear || 0);
 
   /* ============ 1. 猜猜看 ============ */
@@ -87,37 +109,76 @@
       `<button type="button" class="chip" role="tab" id="cmp-${c.id}" aria-selected="${i === 0}" aria-controls="compare-panel" tabindex="${i === 0 ? 0 : -1}">${c.icon} ${esc(c.title)}</button>`
     ).join("");
 
-    function side(cls, label, s, src, win) {
-      return `<div class="vs-side ${cls}${win ? " winner" : ""}">
-        <span class="flag ${cls}">${label}</span>${win ? '<span class="crown">先做到</span>' : ""}
-        <div class="vs-year">${s.year}</div>
-        <p class="vs-note">${esc(s.note)}</p>
+    let opp = "TH";   // 跟臺灣比的國家
+    let cur = 0;      // 目前的主題
+    const who = $("#compare-who");
+
+    function side(code, s, win) {
+      const cls = cCls(code);
+      const src = s && s.year != null ? srcOf(code, s) : "";
+      const big = !s ? "?" : s.year != null ? s.year : s.status === "notyet" ? "還沒" : "—";
+      return `<div class="vs-side ${cls}${win ? " winner" : ""}${s && s.year == null ? " pending" : ""}">
+        <span class="flag ${cls}">${esc(cName(code))}</span>${win ? '<span class="crown">先做到</span>' : ""}
+        <div class="vs-year">${esc(big)}</div>
+        <p class="vs-note">${esc(s ? s.note : "還沒有資料")}</p>
         ${src ? `<a class="small" href="${esc(src)}" target="_blank" rel="noopener">來源</a>` : ""}
       </div>`;
     }
 
+    function verdictOf(a, b, nb) {
+      const ya = a && a.year, yb = b && b.year;
+      if (ya != null && yb != null) {
+        const gap = Math.abs(ya - yb);
+        return gap === 0 ? `臺灣和${nb}同一年做到。` : `${ya < yb ? "臺灣" : nb}早了 ${gap} 年。`;
+      }
+      const miss = (s, n) => (s && s.status === "notyet" ? `${n}還沒做到。` : `${n}沒辦法用年份直接比較。`);
+      if (ya != null) return miss(b, nb);
+      if (yb != null) return miss(a, "臺灣");
+      return "兩邊都還沒有可以比較的年份。";
+    }
+
     function show(i) {
-      const c = list[i];
-      const tw = c.tw.year, thy = c.th.year, gap = Math.abs(tw - thy);
-      const verdict = gap === 0 ? "兩國同一年做到。"
-        : `${tw < thy ? "臺灣" : "泰國"}早了 ${gap} 年。`;
+      cur = i;
+      const c = list[i], k = opp.toLowerCase(), nb = cName(opp);
+      const a = c.tw, b = c[k];
+      const ya = a && a.year, yb = b && b.year;
+      const both = ya != null && yb != null;
+      const dots = [ya != null ? `<div class="track-dot tw" style="left:${pos(ya)}%"></div>` : "",
+        yb != null ? `<div class="track-dot ${cCls(opp)}" style="left:${pos(yb)}%"></div>` : ""].join("");
+      const cav = c.caveat || {};
+      const notes = typeof cav === "string" ? [cav] : [cav.tw, cav[k]].filter(Boolean);
       panel.setAttribute("aria-labelledby", "cmp-" + c.id);
       panel.innerHTML = `
         <div class="vs">
-          ${side("tw", "臺灣", c.tw, srcOf("TW", c.tw), tw < thy)}
+          ${side("TW", a, both && ya < yb)}
           <div class="vs-mid" aria-hidden="true">vs</div>
-          ${side("th", "泰國", c.th, srcOf("TH", c.th), thy < tw)}
+          ${side(opp, b, both && yb < ya)}
         </div>
-        <p class="verdict">${verdict}</p>
+        <p class="verdict">${esc(verdictOf(a, b, nb))}</p>
         <div class="track" aria-hidden="true">
           <div class="track-line"></div>
-          <div class="track-gap" style="left:${pos(Math.min(tw, thy))}%;width:${pos(Math.max(tw, thy)) - pos(Math.min(tw, thy))}%"></div>
-          <div class="track-dot tw" style="left:${pos(tw)}%"></div>
-          <div class="track-dot th" style="left:${pos(thy)}%"></div>
+          ${both ? `<div class="track-gap" style="left:${pos(Math.min(ya, yb))}%;width:${pos(Math.max(ya, yb)) - pos(Math.min(ya, yb))}%"></div>` : ""}
+          ${dots}
         </div>
         <div class="track-ends" aria-hidden="true"><span>${MIN}</span><span>${MAX}</span></div>
-        ${c.caveat ? `<p class="caveat">${esc(c.caveat)}</p>` : ""}`;
+        ${notes.map((n) => `<p class="caveat">${esc(n)}</p>`).join("")}`;
     }
+
+    function drawNotYet() {
+      const k = opp.toLowerCase(), nb = cName(opp);
+      const ny = (window.NOT_YET || []).filter((n) => n.tw && n[k]);
+      $("#not-yet").innerHTML = ny.map((n) =>
+        `<div class="not-yet-card"><h3>🚧 臺灣和${esc(nb)}都還沒做到：${esc(n.title)}</h3>
+          <p><strong>臺灣：</strong>${esc(n.tw)}</p><p><strong>${esc(nb)}：</strong>${esc(n[k])}</p></div>`).join("");
+    }
+
+    const pick = $("#compare-country");
+    if (pick) countryPicker(pick, OTHERS, opp, (c) => {
+      opp = c;
+      if (who) who.textContent = cName(c);
+      show(cur);
+      drawNotYet();
+    });
 
     const buttons = () => Array.from(chips.querySelectorAll(".chip"));
     function select(btn, focus) {
@@ -133,10 +194,7 @@
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select(bs[(i - 1 + bs.length) % bs.length], true); }
     });
     show(0);
-
-    const ny = window.NOT_YET || [];
-    $("#not-yet").innerHTML = ny.map((n) =>
-      `<div class="not-yet-card"><h3>🚧 兩國都還沒做到：${esc(n.title)}</h3><p>${esc(n.text)}</p></div>`).join("");
+    drawNotYet();
   }
 
   /* ============ 3. 時間軸 ============ */
@@ -149,6 +207,25 @@
     if (!items.length) { empty.hidden = false; return; }
 
     let active = "all";
+    // 四國並排：每一年一列，每個國家一欄；可以勾選要顯示哪些國家
+    const ALL4 = ["TW", "TH", "JP", "PH"];
+    const on = new Set(ALL4);
+    const head = $("#tl-head");
+    const placeBox = $("#timeline-country");
+    if (placeBox) {
+      placeBox.innerHTML = ALL4.map((k) =>
+        `<button type="button" class="chip cpick ${cCls(k)}" data-c="${k}" aria-pressed="true">${esc(cName(k))}</button>`).join("");
+      placeBox.addEventListener("click", (e) => {
+        const b = e.target.closest(".chip");
+        if (!b) return;
+        const k = b.dataset.c;
+        if (on.has(k)) { if (on.size === 1) return; on.delete(k); } else on.add(k);
+        b.setAttribute("aria-pressed", String(on.has(k)));
+        draw();
+      });
+    }
+    const lanes = () => ALL4.filter((k) => on.has(k));
+
     const used = Object.keys(CATS).filter((k) => items.some((i) => i.cat === k));
     filterBox.innerHTML = ['<button type="button" class="chip" data-cat="all" aria-pressed="true">全部</button>']
       .concat(used.map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="false">${esc(CATS[k])}</button>`))
@@ -157,28 +234,43 @@
     const decades = Array.from(new Set(items.map((i) => Math.floor(i.year / 10) * 10)));
     decadeNav.innerHTML = decades.map((d) => `<button type="button" data-decade="${d}">${d}s</button>`).join("");
 
-    const LONG = 64;
-    function card(i, idx) {
+    const LONG = 54;
+    let uid = 0;
+    function card(i) {
       const long = (i.zh || "").length > LONG;
       const hasMore = long || i.en;
-      const who = i.country === "TH" ? "泰國" : "臺灣";
-      return `<li class="tl-item ${i.country === "TH" ? "th" : "tw"}" data-decade="${Math.floor(i.year / 10) * 10}">
-        <div class="tl-year">${esc(i.year)}</div>
-        <div class="tl-card${hasMore ? " clamped" : ""}" id="tl-${idx}">
-          <div class="tl-meta"><span class="flag ${i.country === "TH" ? "th" : "tw"}">${who}</span><span class="cat">${esc(CATS[i.cat] || "")}</span>${i.date ? `<span>${esc(i.date)}</span>` : ""}</div>
+      const cls = cCls(i.country), id = "tl-" + (uid++);
+      return `<div class="tl-card ${cls}${hasMore ? " clamped" : ""}" id="${id}">
+          <div class="tl-meta"><span class="flag ${cls}">${esc(cName(i.country))}</span><span class="cat">${esc(CATS[i.cat] || "")}</span>${i.date ? `<span>${esc(i.date)}</span>` : ""}</div>
           <p class="tl-text">${esc(i.zh)}</p>
           ${i.en ? `<div class="tl-extra"><p class="en" lang="en">${esc(i.en)}</p></div>` : ""}
           <div class="tl-foot">
             ${i.src ? `<a href="${esc(i.src)}" target="_blank" rel="noopener">來源</a>` : ""}
-            ${hasMore ? `<button type="button" class="more" data-long="${long ? 1 : 0}" aria-expanded="false" aria-controls="tl-${idx}">${long ? "展開全文" : "看英文"}</button>` : ""}
+            ${hasMore ? `<button type="button" class="more" data-long="${long ? 1 : 0}" aria-expanded="false" aria-controls="${id}">${long ? "展開全文" : "看英文"}</button>` : ""}
           </div>
-        </div>
-      </li>`;
+        </div>`;
     }
 
     function draw() {
-      const shown = items.filter((i) => active === "all" || i.cat === active);
-      list.innerHTML = shown.map(card).join("");
+      const L = lanes();
+      const shown = items.filter((i) => (active === "all" || i.cat === active) && on.has(i.country));
+      list.style.setProperty("--lanes", L.length);
+      if (head) {
+        head.style.setProperty("--lanes", L.length);
+        head.innerHTML = `<span></span>${L.map((k) => `<span class="flag ${cCls(k)}">${esc(cName(k))}</span>`).join("")}`;
+      }
+      const years = Array.from(new Set(shown.map((i) => i.year)));
+      uid = 0;
+      list.innerHTML = years.map((y) => {
+        const row = shown.filter((i) => i.year === y);
+        return `<li class="tl-row" data-decade="${Math.floor(y / 10) * 10}">
+          <div class="tl-year">${esc(y)}</div>
+          ${L.map((k) => {
+            const cs = row.filter((i) => i.country === k);
+            return `<div class="tl-lane ${cCls(k)}${cs.length ? "" : " none"}">${cs.map(card).join("")}</div>`;
+          }).join("")}
+        </li>`;
+      }).join("");
       empty.hidden = shown.length > 0;
       count.textContent = `顯示 ${shown.length} 筆事件`;
       const has = new Set(shown.map((i) => Math.floor(i.year / 10) * 10));
@@ -205,7 +297,7 @@
     decadeNav.addEventListener("click", (e) => {
       const btn = e.target.closest("button");
       if (!btn || btn.disabled) return;
-      const target = list.querySelector(`.tl-item[data-decade="${btn.dataset.decade}"]`);
+      const target = list.querySelector(`.tl-row[data-decade="${btn.dataset.decade}"]`);
       if (!target) return;
       target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash");

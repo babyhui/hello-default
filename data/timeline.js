@@ -1,6 +1,6 @@
 /*
- * 臺灣 × 泰國 性別平權時間軸
- * 每筆：year（數字）、date（可空）、country（"TW" / "TH"）、cat（分類）、
+ * 臺灣 × 泰國・日本・菲律賓 性別平權時間軸
+ * 每筆：year（數字）、date（可空）、country（"TW" / "TH" / "JP" / "PH"）、cat（分類）、
  *       zh（中文一句話）、en（英文一句話）、src（來源網址）
  * 只放已查證、有來源的事件。
  */
@@ -505,5 +505,295 @@ window.TIMELINE = [
     "en": "The Supreme Administrative Court annulled the 1975 student hairstyle regulation as unconstitutional.",
     "src": "https://bangkokpost.com/thailand/general/2973636/court-annuls-50-year-old-regulation-on-student-hairstyles",
     "conf": "高"
+  },
+  {
+    "year": 1945,
+    "date": "12 月",
+    "country": "JP",
+    "cat": "vote",
+    "zh": "修改選舉法，滿 20 歲的女性取得投票權、滿 25 歲可以參選。",
+    "en": "Japan revised its election law in December 1945, letting women over 20 vote and women over 25 run for office.",
+    "src": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1946,
+    "date": "04-10",
+    "country": "JP",
+    "cat": "vote",
+    "zh": "戰後第一次眾議院大選，日本女性第一次投票，39 位女性當選，這個人數直到 2005 年才被超過。",
+    "en": "In Japan's first post-war general election, women voted for the first time and 39 women were elected, a number not exceeded until 2005.",
+    "src": "https://en.wikipedia.org/wiki/1946_Japanese_general_election",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1947,
+    "date": "05-03",
+    "country": "JP",
+    "cat": "law",
+    "zh": "《日本國憲法》施行。第 14 條規定不得因性別等受到歧視；第 24 條規定婚姻只需「兩性」雙方合意，夫妻權利平等。",
+    "en": "The Constitution of Japan took effect. Article 14 bans discrimination because of sex; Article 24 bases marriage only on the mutual consent of both sexes.",
+    "src": "https://en.wikisource.org/wiki/Constitution_of_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1985,
+    "date": "05 月通過；1986-04 施行",
+    "country": "JP",
+    "cat": "law",
+    "zh": "《男女雇用機會均等法》通過，規範職場上男女的平等機會。1997 年修法時，才進一步針對招募、錄用、升遷的歧視。",
+    "en": "Japan passed the Equal Employment Opportunity Law (in force April 1986); 1997 revisions targeted discrimination in recruitment, hiring and promotion.",
+    "src": "https://en.wikipedia.org/wiki/Equal_Employment_Opportunity_Law_(Japan)",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1985,
+    "date": "06-25",
+    "country": "JP",
+    "cat": "intl",
+    "zh": "日本批准 CEDAW。",
+    "en": "Japan ratified CEDAW.",
+    "src": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-8&chapter=4&clang=_en",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1994,
+    "date": "08-28",
+    "country": "JP",
+    "cat": "pride",
+    "zh": "東京舉辦「第 1 屆女同志・男同志遊行」，是日本第一場同志驕傲遊行。",
+    "en": "Tokyo held the 1st Lesbian & Gay Parade, Japan's first pride parade.",
+    "src": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%97%E3%83%A9%E3%82%A4%E3%83%89",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2001,
+    "date": "",
+    "country": "JP",
+    "cat": "law",
+    "zh": "《配偶者暴力防止及被害人保護法》通過，把家庭暴力定位為違反憲法兩性平等原則的行為。",
+    "en": "Japan passed the Act on the Prevention of Spousal Violence and the Protection of Victims, calling domestic violence a violation of constitutional sex equality.",
+    "src": "https://en.wikipedia.org/wiki/Domestic_violence_in_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2003,
+    "date": "2003 通過；2004 施行",
+    "country": "JP",
+    "cat": "body",
+    "zh": "通過允許跨性別者變更法定性別的法律，但必須動過性別重置手術並絕育。",
+    "en": "Japan passed a law allowing legal gender change, but only after sex reassignment surgery and sterilization.",
+    "src": "https://en.wikipedia.org/wiki/LGBT_rights_in_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2015,
+    "date": "04-01 宣布",
+    "country": "JP",
+    "cat": "marriage",
+    "zh": "東京澀谷區宣布發給同性伴侶證明，是日本第一個這樣做的地方。之後許多縣市跟進，但伴侶證明只提供部分權益，法律地位不等同婚姻。",
+    "en": "Shibuya became the first Japanese jurisdiction to offer same-sex partnership certificates; they give some benefits but not equal legal recognition.",
+    "src": "https://en.wikipedia.org/wiki/Recognition_of_same-sex_unions_in_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2021,
+    "date": "03-17",
+    "country": "JP",
+    "cat": "marriage",
+    "zh": "札幌地方法院判決：民法不讓同性伴侶結婚違憲。",
+    "en": "The Sapporo District Court ruled that the Civil Code provisions barring same-sex marriage were unconstitutional.",
+    "src": "https://en.wikipedia.org/wiki/Recognition_of_same-sex_unions_in_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2023,
+    "date": "",
+    "country": "JP",
+    "cat": "law",
+    "zh": "刑法修正：強制性交罪改成只要「未經同意」就成立，性同意年齡也從 13 歲提高到 16 歲。",
+    "en": "Japan's 2023 penal code reform broadened rape to any non-consensual intercourse and raised the age of consent from 13 to 16.",
+    "src": "https://en.wikipedia.org/wiki/Rape_in_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2023,
+    "date": "10-25",
+    "country": "JP",
+    "cat": "body",
+    "zh": "最高法院一致判決：變更法定性別必須先絕育的規定違憲。",
+    "en": "Japan's Supreme Court unanimously ruled that requiring sterilization for legal gender change is unconstitutional.",
+    "src": "https://www.pbs.org/newshour/world/japans-supreme-court-says-required-sterilization-surgery-to-officially-change-gender-is-unconstitutional",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2024,
+    "date": "03 月",
+    "country": "JP",
+    "cat": "marriage",
+    "zh": "札幌高等法院判決不承認同婚違憲，是第一個這樣判的高等法院。",
+    "en": "The Sapporo High Court ruled the same-sex marriage ban unconstitutional, the first appellate court to do so.",
+    "src": "https://en.wikipedia.org/wiki/Recognition_of_same-sex_unions_in_Japan",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2025,
+    "date": "10-21",
+    "country": "JP",
+    "cat": "leader",
+    "zh": "高市早苗就任首相，是日本第一位女性首相。",
+    "en": "Sanae Takaichi took office as Japan's first female prime minister.",
+    "src": "https://www.washingtonblade.com/2026/03/27/japanese-supreme-court-to-consider-marriage-equality/",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2025,
+    "date": "11 月",
+    "country": "JP",
+    "cat": "marriage",
+    "zh": "東京高等法院判決不承認同婚「合憲」，和其他幾個判違憲的法院結論不同。",
+    "en": "The Tokyo High Court upheld the ban on same-sex marriage, unlike several other courts that found it unconstitutional.",
+    "src": "https://www.washingtonblade.com/2026/03/27/japanese-supreme-court-to-consider-marriage-equality/",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2026,
+    "date": "03-25",
+    "country": "JP",
+    "cat": "marriage",
+    "zh": "最高法院宣布 6 件同婚訴訟由 15 位大法官一起審理。日本公共電視 NHK 報導預計 2027 年初判決。",
+    "en": "Japan's Supreme Court said all 15 justices will consider six marriage equality lawsuits; NHK expects a ruling in early 2027.",
+    "src": "https://www.washingtonblade.com/2026/03/27/japanese-supreme-court-to-consider-marriage-equality/",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1937,
+    "date": "04-30",
+    "country": "PH",
+    "cat": "vote",
+    "zh": "女性投票權公投通過，菲律賓女性取得投票權。門檻是至少 30 萬名女性投贊成票，結果有 447,725 票贊成。",
+    "en": "A women's suffrage plebiscite passed with 447,725 yes votes, above the 300,000 needed.",
+    "src": "https://en.wikipedia.org/wiki/1937_Philippine_women%27s_suffrage_plebiscite",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1941,
+    "date": "",
+    "country": "PH",
+    "cat": "vote",
+    "zh": "Elisa Ochoa 當選眾議員，是菲律賓第一位女性國會議員。",
+    "en": "Elisa Ochoa became the first woman elected to the Philippine Congress.",
+    "src": "https://en.wikipedia.org/wiki/Elisa_Ochoa",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1981,
+    "date": "08-05",
+    "country": "PH",
+    "cat": "intl",
+    "zh": "菲律賓批准 CEDAW。",
+    "en": "The Philippines ratified CEDAW.",
+    "src": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-8&chapter=4&clang=_en",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1986,
+    "date": "02-25",
+    "country": "PH",
+    "cat": "leader",
+    "zh": "柯拉蓉・艾奎諾在人民力量革命後就任總統，一般認為是亞洲第一位女性總統。",
+    "en": "Corazon Aquino was sworn in as president after the People Power Revolution; she is regarded as Asia's first female president.",
+    "src": "https://en.wikipedia.org/wiki/Corazon_Aquino",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1995,
+    "date": "02-14",
+    "country": "PH",
+    "cat": "law",
+    "zh": "《反性騷擾法》（RA 7877）：職場、學校與訓練環境中的性騷擾一律違法。",
+    "en": "The Anti-Sexual Harassment Act (RA 7877) made sexual harassment unlawful in employment, education and training.",
+    "src": "https://lawphil.net/statutes/repacts/ra1995/ra_7877_1995.html",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1996,
+    "date": "",
+    "country": "PH",
+    "cat": "pride",
+    "zh": "第一屆 Metro Manila Pride 遊行，常被視為菲律賓第一場同志遊行，主辦單位稱它是「東南亞第一場同志驕傲遊行」。不過 1993 年的女同志遊行、1994 年的 Stonewall Manila 遊行，也有人認為才是第一場。",
+    "en": "The first Metro Manila Pride (1996) is often regarded as the Philippines' first pride march; the 1993 Lesbian March and 1994 Stonewall Manila parade are also contenders.",
+    "src": "https://en.wikipedia.org/wiki/Metro_Manila_Pride",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 1997,
+    "date": "09-30",
+    "country": "PH",
+    "cat": "law",
+    "zh": "《反強暴法》（RA 8353）：強暴從「妨害貞操罪」改列為「侵害人身罪」，條文也明確寫到丈夫是加害人的情況。",
+    "en": "The Anti-Rape Law (RA 8353) reclassified rape as a crime against persons and addressed cases where the husband is the offender.",
+    "src": "https://lawphil.net/statutes/repacts/ra1997/ra_8353_1997.html",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2004,
+    "date": "03-08",
+    "country": "PH",
+    "cat": "law",
+    "zh": "《反暴力侵害婦女及兒童法》（RA 9262）：親密關係中的身體、性、心理、經濟暴力都列入規範。",
+    "en": "The Anti-Violence Against Women and Their Children Act (RA 9262) covers physical, sexual, psychological and economic abuse.",
+    "src": "https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2009,
+    "date": "08-14",
+    "country": "PH",
+    "cat": "law",
+    "zh": "《婦女大憲章》（Magna Carta of Women，RA 9710）：依照 CEDAW 的精神，要求國家消除各種對女性的歧視。",
+    "en": "The Magna Carta of Women (RA 9710) commits the state to eliminating discrimination against women in keeping with CEDAW.",
+    "src": "https://lawphil.net/statutes/repacts/ra2009/ra_9710_2009.html",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2012,
+    "date": "12-21",
+    "country": "PH",
+    "cat": "body",
+    "zh": "《負責任的親職與生育健康法》（RA 10354）：把荷爾蒙避孕藥、子宮內避孕器等列入國家藥品目錄。",
+    "en": "The Responsible Parenthood and Reproductive Health Act (RA 10354) added hormonal contraceptives and IUDs to the national drug formulary.",
+    "src": "https://lawphil.net/statutes/repacts/ra2012/ra_10354_2012.html",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2019,
+    "date": "04-17",
+    "country": "PH",
+    "cat": "law",
+    "zh": "《安全空間法》（RA 11313）：街頭、公共場所、網路、職場、學校中的性別騷擾都列入處罰，包括針對性傾向、性別認同的嘲弄。",
+    "en": "The Safe Spaces Act (RA 11313) penalizes gender-based sexual harassment in streets, public spaces, online, workplaces and schools, including ridicule based on SOGIE.",
+    "src": "https://lawphil.net/statutes/repacts/ra2019/ra_11313_2019.html",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2022,
+    "date": "03-04",
+    "country": "PH",
+    "cat": "law",
+    "zh": "RA 11648：法定強制性交的年齡門檻提高到 16 歲。",
+    "en": "RA 11648 raised the age threshold for statutory rape to 16.",
+    "src": "https://lawphil.net/statutes/repacts/ra2022/ra_11648_2022.html",
+    "conf": "已核對來源（2026-12-09）"
+  },
+  {
+    "year": 2024,
+    "date": "05-22",
+    "country": "PH",
+    "cat": "marriage",
+    "zh": "眾議院通過離婚法案，但還沒通過參議院，所以還不是法律。",
+    "en": "The House passed the Absolute Divorce Bill, but it has not passed the Senate and is not yet law.",
+    "src": "https://www.rappler.com/newsbreak/fact-check/divorce-remains-illegal-philippines/",
+    "conf": "已核對來源（2026-12-09）"
   }
 ];

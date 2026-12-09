@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>尼好，預設 Hello, Default｜性別權利的過去，與 AI 的現在</title>
-<meta name="description" content="臺灣 × 泰國性別平權時間軸，以及用中文、英文、泰文測試 AI 職業性別刻板印象的小型實驗。">
+<meta name="description" content="臺灣 × 泰國・日本・菲律賓性別平權時間軸，以及用中文、英文、泰文測試 AI 職業性別刻板印象的小型實驗。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;600&display=swap">
@@ -52,13 +52,13 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="sticker">臺灣 × 泰國・性別 × 科技</p>
+        <p class="sticker">臺灣 × 泰國・日本・菲律賓・性別 × 科技</p>
         <h1>那些權利是<mark class="scribble">爭取來的</mark>，<br>而新的偏見，正被<mark class="scribble alt">寫進系統裡</mark>。</h1>
         <p class="lede">
-          女性能投票、同志能結婚、學生能決定自己的頭髮，這些權利在臺灣和泰國都沒有很久。
+          女性能投票、同志能結婚、學生能決定自己的頭髮，這些權利在臺灣和亞洲鄰居們都沒有很久。
           今天，我們每天用的 AI，卻可能悄悄把舊的刻板印象重新畫回來。
         </p>
-        <p class="lede">這裡分成兩半：<strong>過去</strong>，看兩個社會怎麼一步步爭取；<strong>現在</strong>，用中文、英文、泰文實際測試 AI。</p>
+        <p class="lede">這裡分成兩半：<strong>過去</strong>，看臺灣和泰國、日本、菲律賓怎麼一步步爭取；<strong>現在</strong>，用中文、英文、泰文實際測試 AI。</p>
       </div>
       <svg class="hero-art" viewBox="0 0 560 480" aria-hidden="true">
         <path d="M330 40c80-30 190 10 210 100s-30 170-120 190-200-20-210-110 40-150 120-180Z" fill="#fde3ea"/>
@@ -105,8 +105,9 @@
       <svg class="deco spin hide-s" style="right:2%;top:-60px;width:110px" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-flower"/></svg>
       <svg class="deco hide-s" style="left:0;top:-10px;width:120px" viewBox="0 0 130 40" aria-hidden="true"><use href="#s-squig"/></svg>
       <p class="kicker" data-en="COMPARE">過去・比一比</p>
-      <h2 id="compare-h">同一件事，臺灣和泰國誰先做到？</h2>
+      <h2 id="compare-h">同一件事，臺灣和<span id="compare-who">泰國</span>誰先做到？</h2>
       <p class="prose">選一個主題看看。答案可能和你想的不一樣：沒有哪個國家在每件事上都走在前面。</p>
+      <div class="pick-row"><span class="pick-label" id="compare-country-l">跟誰比</span><div class="chips" id="compare-country" role="group" aria-labelledby="compare-country-l"></div></div>
       <div class="chips" id="compare-chips" role="tablist" aria-label="比較主題"></div>
       <div class="compare-panel" id="compare-panel" role="tabpanel" aria-live="polite"></div>
       <div class="not-yet" id="not-yet"></div>
@@ -119,16 +120,15 @@
       <svg class="deco float hide-s" style="left:1%;top:0;width:150px" viewBox="0 0 120 90" aria-hidden="true"><use href="#s-mega"/></svg>
       <svg class="deco spin" style="right:6%;top:-40px;width:36px" viewBox="0 0 20 20" aria-hidden="true"><use href="#s-dia"/></svg>
       <p class="kicker" data-en="TIMELINE">過去・時間軸</p>
-      <h2 id="past-h">臺灣 × 泰國 性別平權時間軸</h2>
-      <p class="prose">左邊是臺灣，右邊是泰國。可以依主題篩選，或直接跳到某個年代；每一筆都附來源。</p>
+      <h2 id="past-h">臺灣 × 泰國・日本・菲律賓 性別平權時間軸</h2>
+      <p class="prose">四個國家並排，同一年發生的事在同一列，一眼就能看出誰先誰後。可以只勾選想比的國家、依主題篩選，或直接跳到某個年代；每一筆都附來源。</p>
 
       <div class="tl-tools">
+        <div class="pick-row"><span class="pick-label" id="timeline-country-l">顯示國家</span><div class="chips" id="timeline-country" role="group" aria-labelledby="timeline-country-l"></div></div>
         <div class="chips" id="timeline-filters" role="group" aria-label="依主題篩選"></div>
         <nav class="decades" id="decade-nav" aria-label="跳到年代"></nav>
       </div>
-      <div class="tl-legend" aria-hidden="true">
-        <span class="flag tw">臺灣 TW</span><span class="flag th">泰國 TH</span>
-      </div>
+      <div class="tl-head" id="tl-head" aria-hidden="true"></div>
       <p class="sr-only" id="timeline-count" aria-live="polite"></p>
       <ol class="timeline" id="timeline"></ol>
       <p class="empty" id="timeline-empty" hidden>這個分類目前沒有資料。</p>
@@ -212,13 +212,6 @@
       <p class="kicker" data-en="ABOUT">關於</p>
       <h2 id="about-h">嗨！</h2>
       <p class="about-card" id="about-text">Umy，臺灣人、女性主義者，不務正業的軟體業系統分析師:D</p>
-      <h3>接下來</h3>
-      <ol class="roadmap">
-        <li class="done"><span class="ver">v0</span><span>時間軸、臺泰比一比、三語 AI 圖像實驗</span></li>
-        <li><span class="ver">v1</span><span>擴充職業數量，加入文字生成（AI 寫的故事用什麼代名詞）</span></li>
-        <li><span class="ver">v2</span><span>加入亞太地區的性別倡議案例與國際組織資源</span></li>
-        <li><span class="ver">v3</span><span>開放投稿：讓其他人上傳自己測試的結果</span></li>
-      </ol>
     </div>
   </section>
 
